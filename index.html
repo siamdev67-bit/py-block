@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>py Block</title>
+<style>
+:root{--bg:#F4F6FB;--pn:#fff;--p2:#EEF1F7;--tx:#0F172A;--mu:#64748B;--bd:#E2E8F0;--ac:#4F46E5;--ak:#fff;--sh:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0F17;--pn:#141A24;--p2:#1C2431;--tx:#E6EAF2;--mu:#8A94A6;--bd:#263042;--ac:#6366F1;--ak:#fff;--sh:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--bg:#0B0F17;--pn:#141A24;--p2:#1C2431;--tx:#E6EAF2;--mu:#8A94A6;--bd:#263042;--ac:#6366F1;--ak:#fff;--sh:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--pn);border-bottom:1px solid var(--bd)}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#4F46E5,#06B6D4);display:grid;place-items:center;font-size:19px;flex:none}
+.ttl{flex:1;min-width:0;line-height:1.15}.ttl b{display:block;font-size:16px;letter-spacing:-.2px}.ttl small{color:var(--mu);font-size:11px}
+.tools{display:flex;gap:2px;align-items:center}
+button{background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer;transition:background .15s,transform .1s}
+button:active{transform:scale(.97)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent;border-color:transparent;color:var(--mu)}
+.ib:hover,.ib:active{background:var(--p2);color:var(--tx)}
+.go{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;margin-left:4px;background:var(--ac);color:var(--ak);border:0;font-weight:600}
+.pri{background:var(--ac);color:var(--ak);border-color:transparent;font-weight:600}.bad{color:#EF4444}
+#ws{flex:1;overflow:auto;padding:12px}
+.hint{text-align:center;margin:36px 16px;color:var(--mu)}.hint h2{margin:10px 0 4px;font-size:17px;color:var(--tx)}.hint p{margin:0;max-width:300px;margin-inline:auto}
+.blk{background:var(--pn);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:12px;margin:8px 0;box-shadow:var(--sh)}
+.blk.sel{border-color:var(--ac);border-left-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent)}
+.bh{display:flex;gap:10px;align-items:center;padding:10px 10px 10px 12px;font:13px ui-monospace,"SF Mono",Menlo,Consolas,monospace;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.bh i{font-style:normal;font-size:11px;color:var(--mu);background:var(--p2);border-radius:6px;padding:2px 6px;min-width:22px;text-align:center}
+.bh span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:pre}
+.ed{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:var(--mu);background:var(--p2)}.ed svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.body{margin:0 10px 10px 12px;padding:4px 0 4px 10px;border-left:2px solid color-mix(in srgb,var(--c) 45%,transparent);min-height:34px}
+.body em{display:block;color:var(--mu);font-size:12px;font-style:normal;padding:8px;border:1px dashed var(--bd);border-radius:8px;text-align:center}
+.dt.b{box-shadow:0 -3px 0 var(--ac)}.dt.a{box-shadow:0 3px 0 var(--ac)}.dt.i>.body{outline:2px dashed var(--ac);outline-offset:2px;border-radius:6px}
+#pal{height:40%;max-height:320px;background:var(--pn);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(15,23,42,.08);display:flex;flex-direction:column;position:relative;overflow:hidden}
+#pal.del::after{content:"Release to delete";position:absolute;inset:0;background:#DC2626;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+#top{display:flex;align-items:center;gap:8px;padding:10px 10px 6px}
+#tabs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+.tb{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:transparent;color:var(--mu);border:1px solid var(--bd);font-size:13px}
+.tb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tb.on{color:var(--tx);border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);font-weight:600}
+#into{flex:none;font-size:12px;padding:6px 10px;border-radius:999px;background:var(--p2);color:var(--mu);border-color:transparent}
+#into.on{background:var(--ac);color:var(--ak)}
+#chips{flex:1;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;padding:6px 10px 12px;align-content:flex-start}
+.chip{display:flex;align-items:center;gap:8px;background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font-size:13px;box-shadow:var(--sh);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.chip::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--c);flex:none}
+.chip .x{margin-left:4px;color:#EF4444;font-size:15px}
+#modal{position:fixed;inset:0;background:rgba(2,6,23,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.hide{display:none!important}
+.sh{background:var(--pn);width:100%;max-width:560px;max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 12px}
+.sh h3{margin:0 0 10px;font-size:15px;letter-spacing:-.1px}.sh>button{width:100%;margin-top:8px}
+label{display:block;margin:10px 0;font-size:12px;font-weight:600;color:var(--mu)}label.ck{display:flex;gap:8px;align-items:center;font-weight:400}
+input,textarea{width:100%;margin-top:5px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:13px ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+input:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+input[type=checkbox]{width:auto;margin:0}
+.row{display:flex;gap:8px;margin:12px 0}.row button{flex:1}
+.mu{color:var(--mu);font-size:12px}
+.is{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--p2);word-break:break-word}.er{border-left:4px solid #EF4444}.wn{border-left:4px solid #F59E0B}
+.code{background:#0B1020;color:#E6EAF2;padding:12px;border-radius:12px;overflow:auto;max-height:46vh;font:12.5px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre;margin:0 0 8px;border:1px solid #1E293B}
+.cm{color:#8B949E}.st{color:#A5D6A7}.kw{color:#FF7B72}.bi{color:#79C0FF}.nm{color:#FFB74D}
+.vc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vb{padding:6px 10px;font:12px ui-monospace,Menlo,Consolas,monospace;border-radius:8px;border-color:var(--ac);color:var(--ac);background:transparent}.sn{border-style:dashed}
+#gh{position:fixed;left:0;top:0;display:none;pointer-events:none;z-index:20;background:var(--ac);color:var(--ak);padding:9px 14px;border-radius:10px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.3);max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#t{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:13px}
+#t.on{opacity:1}
+@media (max-width:400px){.ttl small{display:none}}
+
+/* ===== v2: bubble blocks, dark workspace ===== */
+:root{--bg:#EEF1F6;--pn:#fff;--p2:#E6EAF1;--tx:#0F172A;--mu:#5B6B80;--bd:#D5DCE6;--ac:#0891B2;--ak:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1116;--pn:#161B22;--p2:#1F2630;--tx:#E8EDF4;--mu:#8B98A9;--bd:#2B3442;--ac:#22D3EE;--ak:#06222A}}
+:root[data-theme="dark"]{--bg:#0E1116;--pn:#161B22;--p2:#1F2630;--tx:#E8EDF4;--mu:#8B98A9;--bd:#2B3442;--ac:#22D3EE;--ak:#06222A}
+header{background:color-mix(in srgb,var(--pn) 90%,transparent);backdrop-filter:blur(8px)}
+.logo{background:linear-gradient(135deg,#22C55E,#22D3EE);color:#04161A;font:800 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:-1px}
+.ttl b{font:700 16px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2px}
+#ws{background:radial-gradient(circle,color-mix(in srgb,var(--tx) 14%,transparent) 1px,transparent 1.3px) 0 0/22px 22px;background-attachment:local;background-color:var(--bg)}
+.blk{position:relative;--d:color-mix(in srgb,var(--c) 66%,#000);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 86%,#fff),var(--c));border:0;border-radius:14px;margin:9px 0 13px;box-shadow:0 4px 0 var(--d),0 9px 16px rgba(0,0,0,.22);color:#fff}
+.blk.sel{box-shadow:0 4px 0 var(--d),0 9px 16px rgba(0,0,0,.22);outline:2px solid #fff;outline-offset:2px}
+.bh{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.28);font-weight:600}
+.bh i{background:rgba(0,0,0,.26);color:#fff}
+.ed{background:rgba(255,255,255,.22);color:#fff}
+.body{margin:0 8px 10px 14px;padding:6px 8px 2px;background:rgba(0,0,0,.3);border:0;border-radius:10px;box-shadow:inset 0 2px 6px rgba(0,0,0,.3)}
+.body em{color:rgba(255,255,255,.8);border:1px dashed rgba(255,255,255,.4)}
+.dt.b,.dt.a{box-shadow:0 4px 0 var(--d),0 9px 16px rgba(0,0,0,.22)}
+.dt.b::before,.dt.a::after{content:"";position:absolute;left:0;right:0;height:4px;border-radius:2px;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.dt.b::before{top:-9px}.dt.a::after{bottom:-12px}
+.dt.i>.body{outline:2px dashed #fff;outline-offset:1px}
+#pal{background:var(--pn);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.3)}
+.tb{border:1.5px solid var(--c);color:var(--c);font-weight:600;background:transparent}
+.tb::before{display:none}
+.tb.on{background:var(--c);color:#fff;border-color:var(--c)}
+.chip{--d:color-mix(in srgb,var(--c) 66%,#000);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 86%,#fff),var(--c));color:#fff;border:0;border-radius:12px;padding:9px 13px;font-weight:600;text-shadow:0 1px 0 rgba(0,0,0,.28);box-shadow:0 3px 0 var(--d);margin-bottom:3px}
+.chip::before{display:none}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--d)}
+.chip .x{color:#fff;opacity:.85}
+.go{color:var(--ak)}
+
+/* ===== v3: no overlap, light rendering ===== */
+header{flex-wrap:wrap;row-gap:8px;padding:10px 12px 8px;background:var(--pn);backdrop-filter:none}
+.ttl{min-width:0}.ttl b{white-space:nowrap}
+.go{margin-left:0;flex:none}
+.tools{order:3;flex:1 0 100%;background:var(--p2);border-radius:12px;padding:3px;gap:2px;justify-content:space-between}
+.tools .ib{flex:1;width:auto;height:34px;border-radius:9px;color:var(--tx)}
+#ws{min-height:0;background-attachment:scroll;overscroll-behavior:contain}
+#modal{backdrop-filter:none;background:rgba(2,6,23,.62)}
+.blk,.blk.sel,.dt.b,.dt.a{background:var(--c);box-shadow:0 4px 0 var(--d),inset 0 1px 0 rgba(255,255,255,.22)}
+.bh,.chip{text-shadow:none}
+.chip{background:var(--c);box-shadow:0 3px 0 var(--d),inset 0 1px 0 rgba(255,255,255,.22)}
+.chip:active{box-shadow:0 1px 0 var(--d)}
+.bh i,.ed,.gp{flex:none}
+.gp{touch-action:none;cursor:grab;width:28px;height:34px;margin:-6px -2px -6px -8px;display:grid;place-items:center;color:rgba(255,255,255,.85)}
+.gp svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.body{box-shadow:none}
+#into{max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh{animation:none}
+body{-webkit-user-select:none;user-select:none}input,textarea,.code{-webkit-user-select:text;user-select:text}
+
+#wsw{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#ws{touch-action:pan-x pan-y}
+#ws>.blk{zoom:var(--z,1)}
+#zm{position:absolute;right:10px;bottom:12px;display:flex;align-items:center;gap:2px;background:var(--pn);border:1px solid var(--bd);border-radius:999px;padding:3px;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:5}
+#zm button{width:34px;height:34px;padding:0;border-radius:50%;background:transparent;border:0;color:var(--tx);font-size:18px;line-height:1}
+#zm #zl{width:auto;min-width:50px;padding:0 6px;font-size:12px;font-weight:600;border-radius:999px;background:var(--p2)}
+
+.sbtn{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--p2)}
+.sh.tall{height:88%}
+.sb{position:sticky;top:-10px;z-index:2;background:var(--pn);padding:4px 0 8px}.sb input{margin:0}
+#sr h4{margin:14px 0 6px;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--mu)}
+.rs{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:0 0 6px;padding:9px 10px;border-radius:10px}
+.tg{flex:none;font-size:10.5px;font-weight:700;color:#fff;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.rt{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}.rt b{font-size:13px}
+.rt code{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:pre}
+mark{background:color-mix(in srgb,var(--ac) 35%,transparent);color:inherit;border-radius:3px}
+.gh2{font-size:11.5px;color:var(--mu);margin:10px 0 4px;padding-left:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#modal.lite{background:transparent}
+.flash{animation:fl 1.6s}@keyframes fl{0%,70%{outline:3px solid var(--ac);outline-offset:3px}100%{outline:3px solid transparent;outline-offset:3px}}
+.vb.ac{background:var(--ac);color:var(--ak);border-color:transparent}
+input[type=range]{padding:0;accent-color:var(--ac)}
+.vb.fn.on{background:var(--ac);color:var(--ak)}
+</style></head><body>
+<div id="app">
+<header><div class="logo">&gt;_</div><div class="ttl"><b>py Block</b><small>blocks → python</small></div><button class="go" id="v"><svg class="i" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4"/><path d="M16 8l5 4-5 4"/></svg>Code</button><div class="tools"><button class="ib" id="u" title="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="ib" id="r" title="Redo"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button><button class="ib" id="vw" title="View and zoom"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11h6M11 8v6"/></svg></button><button class="ib" id="k" title="Check errors"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button><button class="ib" id="cl" title="Clear all"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg></button><button class="ib" id="th" title="Theme"><svg class="i" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button></div></header>
+<div id="wsw"><main id="ws"></main></div>
+<section id="pal"><div id="top"><button id="sb" class="sbtn" title="Search blocks"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div id="tabs"></div><button id="into"></button></div><div id="chips"></div></section>
+</div>
+<div id="modal" class="hide"></div><div id="gh"></div><div id="t"></div>
+<script>
+(()=>{
+const CATS={Basic:'#3B82F6',Flow:'#D97706',Loops:'#EF4444',Func:'#8B5CF6',Data:'#10B981',Math:'#F97316',File:'#0D9488',Net:'#EC4899',System:'#0284C7'};
+// [category, key, label, template ({{n}} = field n), fields ("Label=default", "?" = optional), container, auto-import]
+const L=[
+['Basic','shebang','Shebang','#!/usr/bin/env python3',[]],
+['Basic','comment','Comment','# {{1}}',['Text=Your comment here']],
+['Basic','import','Import','import {{1}}',['Module=os']],
+['Basic','from','From Import','from {{1}} import {{2}}',['Module=math','Name=sqrt']],
+['Basic','print','Print','print({{1}})',['Value="Hello World"']],
+['Basic','printf','Print f-string','print(f"{{1}}")',['Text=Hello {name}']],
+['Basic','set','Set Variable','{{1}} = {{2}}',['Name=x','Value=10']],
+['Basic','str','String Var','{{1}} = "{{2}}"',['Name=text','Text=hello']],
+['Basic','input','Read Input','{{1}} = input("{{2}}")',['Name=name','Prompt=Enter name: ']],
+['Basic','inputi','Read Number','{{1}} = int(input("{{2}}"))',['Name=age','Prompt=Enter number: ']],
+['Basic','inc','Increment Var','{{1}} += {{2}}',['Name=count','Amount=1']],
+['Basic','pass','Pass','pass',[]],
+['Basic','clear','Clear Screen','print("\\033c", end="")',[]],
+['Basic','color','Colored Print','print("\\033[9{{1}}m{{2}}\\033[0m")',['Color 1-6=2','Text=Done']],
+['Basic','raw','Raw Python','{{1}}',['Code=print("custom")']],
+['Flow','if','If','if {{1}}:',['Condition=x > 5'],1],
+['Flow','elif','Elif','elif {{1}}:',['Condition=x == 5'],1],
+['Flow','else','Else','else:',[],1],
+['Flow','try','Try','try:',[],1],
+['Flow','except','Except','except {{1}} as e:',['Exception=Exception'],1],
+['Flow','finally','Finally','finally:',[],1],
+['Flow','with','With Open','with open("{{1}}", "{{2}}") as {{3}}:',['Path=file.txt','Mode=r','As=f'],1],
+['Flow','main','If __main__','if __name__ == "__main__":',[],1],
+['Flow','break','Break','break',[]],
+['Flow','cont','Continue','continue',[]],
+['Flow','return','Return','return {{1}}',['Value?=None']],
+['Flow','raise','Raise Error','raise {{1}}("{{2}}")',['Error=ValueError','Message=Invalid value']],
+['Flow','exit','Exit Script','sys.exit({{1}})',['Code=0'],0,'sys'],
+['Flow','assert','Assert','assert {{1}}, "{{2}}"',['Condition=x > 0','Message=x must be positive']],
+['Loops','range','For Range','for {{1}} in range({{2}}, {{3}}):',['Var=i','Start=0','End=10'],1],
+['Loops','for','For In','for {{1}} in {{2}}:',['Var=item','Iterable=items'],1],
+['Loops','enum','For Enumerate','for {{1}}, {{2}} in enumerate({{3}}):',['Index=i','Item=item','Iterable=items'],1],
+['Loops','while','While','while {{1}}:',['Condition=count < 5'],1],
+['Loops','rep','Repeat N Times','for _ in range({{1}}):',['Times=5'],1],
+['Loops','wtrue','While True','while True:',[],1],
+['Func','def','def','def {{1}}({{2}}):',['Name=my_func','Params?=a, b'],1],
+['Func','class','Class','class {{1}}:',['Name=MyClass'],1],
+['Func','call','Call Function','{{1}}({{2}})',['Name=my_func','Args?=1, 2']],
+['Func','callr','Call and Store','{{1}} = {{2}}({{3}})',['Result=res','Name=my_func','Args?=1, 2']],
+['Func','lambda','Lambda','{{1}} = lambda {{2}}: {{3}}',['Name=square','Args=x','Expr=x * x']],
+['Func','thread','Run in Thread','threading.Thread(target={{1}}, daemon=True).start()',['Function=my_func'],0,'threading'],
+['Data','list','Create List','{{1}} = [{{2}}]',['Name=items','Values?="a", "b", "c"']],
+['Data','dict','Create Dict','{{1}} = {{{2}}}',['Name=data','Pairs?="key": "value"']],
+['Data','append','Append to List','{{1}}.append({{2}})',['List=items','Value="d"']],
+['Data','dset','Dict Set','{{1}}[{{2}}] = {{3}}',['Dict=data','Key="key"','Value=1']],
+['Data','len','Length','{{1}} = len({{2}})',['Result=n','Source=items']],
+['Data','sorted','Sort','{{1}} = sorted({{2}})',['Result=ordered','Source=items']],
+['Data','split','Split String','{{1}} = {{2}}.split("{{3}}")',['Result=parts','Text=text','Separator?= ']],
+['Data','join','Join List','{{1}} = "{{2}}".join({{3}})',['Result=joined','Separator?=, ','List=items']],
+['Data','replace','Replace Text','{{1}} = {{2}}.replace("{{3}}", "{{4}}")',['Result=new','Text=text','Old=a','New?=b']],
+['Data','strm','String Method','{{1}} = {{2}}.{{3}}()',['Result=out','Text=text','Method=upper']],
+['Data','comp','List Comprehension','{{1}} = [{{2}} for {{3}} in {{4}}]',['Result=out','Expr=x * 2','Var=x','Iterable=items']],
+['Math','calc','Calculate','{{1}} = {{2}} {{3}} {{4}}',['Result=total','A=10','Op=+','B=20']],
+['Math','round','Round','{{1}} = round({{2}}, {{3}})',['Result=r','Value=3.14159','Digits=2']],
+['Math','randint','Random Number','{{1}} = random.randint({{2}}, {{3}})',['Result=num','Min=1','Max=100'],0,'random'],
+['Math','choice','Random Choice','{{1}} = random.choice({{2}})',['Result=pick','List=items'],0,'random'],
+['Math','sqrt','Square Root','{{1}} = math.sqrt({{2}})',['Result=root','Value=16'],0,'math'],
+['File','read','Read File','with open("{{1}}", "r", encoding="utf-8") as f:\n    {{2}} = f.read()',['Path=file.txt','Into=content']],
+['File','write','Write File','with open("{{1}}", "w", encoding="utf-8") as f:\n    f.write({{2}})',['Path=file.txt','Value="Hello"']],
+['File','appendf','Append to File','with open("{{1}}", "a", encoding="utf-8") as f:\n    f.write({{2}} + "\\n")',['Path=file.txt','Value="Hello"']],
+['File','exists','If Path Exists','if os.path.exists("{{1}}"):',['Path=file.txt'],1,'os'],
+['File','mkdir','Make Folder','os.makedirs("{{1}}", exist_ok=True)',['Path=folder'],0,'os'],
+['File','rm','Delete File','os.remove("{{1}}")',['Path=file.txt'],0,'os'],
+['File','ls','List Folder','{{1}} = os.listdir("{{2}}")',['Result=files','Path=.'],0,'os'],
+['File','jload','Load JSON File','with open("{{1}}", encoding="utf-8") as f:\n    {{2}} = json.load(f)',['Path=data.json','Into=data'],0,'json'],
+['File','jdump','Save JSON File','with open("{{1}}", "w", encoding="utf-8") as f:\n    json.dump({{2}}, f, indent=2)',['Path=data.json','Value=data'],0,'json'],
+['File','copy','Copy File','shutil.copy("{{1}}", "{{2}}")',['From=a.txt','To=b.txt'],0,'shutil'],
+['Net','uget','URL Get (urllib)','{{1}} = urllib.request.urlopen("{{2}}").read().decode()',['Result=html','URL=https://example.com'],0,'urllib.request'],
+['Net','rget','Requests GET','{{1}} = requests.get("{{2}}", timeout=10)',['Result=resp','URL=https://example.com'],0,'requests'],
+['Net','rjson','Requests GET JSON','{{1}} = requests.get("{{2}}", timeout=10).json()',['Result=data','URL=https://api.github.com'],0,'requests'],
+['Net','rpost','Requests POST JSON','{{1}} = requests.post("{{2}}", json={{3}}, timeout=10)',['Result=resp','URL=https://httpbin.org/post','Body={"a": 1}'],0,'requests'],
+['Net','dl','Download File','urllib.request.urlretrieve("{{1}}", "{{2}}")',['URL=https://example.com/file.zip','Save as=file.zip'],0,'urllib.request'],
+['Net','srv','Quick HTTP Server','http.server.HTTPServer(("0.0.0.0", {{1}}), http.server.SimpleHTTPRequestHandler).serve_forever()',['Port=8000'],0,'http.server'],
+['System','sleep','Sleep','time.sleep({{1}})',['Seconds=1'],0,'time'],
+['System','now','Current Time','{{1}} = datetime.datetime.now().strftime("{{2}}")',['Result=now','Format=%Y-%m-%d %H:%M:%S'],0,'datetime'],
+['System','sys','Run Shell Command','os.system("{{1}}")',['Command=ls'],0,'os'],
+['System','sub','Shell Output','{{1}} = subprocess.run("{{2}}", shell=True, capture_output=True, text=True).stdout',['Result=out','Command=ls'],0,'subprocess'],
+['System','argv','Script Argument','{{1}} = sys.argv[{{2}}]',['Result=arg','Index=1'],0,'sys'],
+['System','env','Env Variable','{{1}} = os.getenv("{{2}}", "")',['Result=home','Name=HOME'],0,'os'],
+['System','toast','Termux Toast','subprocess.run(["termux-toast", "{{1}}"])',['Text=Hello'],0,'subprocess'],
+['System','termux','If Termux','if os.path.isdir("/data/data/com.termux"):',[],1,'os']
+];
+const D={};L.forEach(x=>D[x[1]]={cat:x[0],key:x[1],label:x[2],tpl:x[3],f:x[4],k:x[5]||0,imp:x[6]||''});
+const $=s=>document.querySelector(s),ws=$('#ws'),M=$('#modal'),G=$('#gh');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fld=f=>{const i=f.indexOf('=');return[f.slice(0,i),f.slice(i+1)]};
+let tree=[],custom=[],hist=[],fut=[],uid=1,sel=null,tab='Basic',num={},P=null,D0=null,tt;
+const def=b=>b.cd||D[b.t],fill=(d,v)=>d.tpl.replace(/\{\{(\d+)\}\}/g,(m,n)=>v[n-1]??'');
+const mk=(t,cd)=>{const d=cd||D[t];return{id:uid++,t,cd,v:d.f.map(f=>fld(f)[1]),ch:[]}};
+const cl=b=>({...b,id:uid++,v:[...b.v],ch:b.ch.map(cl)});
+const mx=l=>l.reduce((m,b)=>Math.max(m,b.id,mx(b.ch)),0);
+function find(l,id,p){for(let i=0;i<l.length;i++){if(l[i].id===id)return{l,i,b:l[i],p};const r=find(l[i].ch,id,l[i]);if(r)return r}return null}
+let pt=0;function flush(){try{localStorage.setItem('pyb',JSON.stringify({tree,custom}))}catch(e){}}
+function persist(){clearTimeout(pt);pt=setTimeout(flush,350)}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+function mut(f){hist.push(JSON.stringify(tree));if(hist.length>40)hist.shift();fut=[];f();persist();render()}
+function toast(m){const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
+async function copy(s,m){try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast(m||'Copied to clipboard!')}
+// ---- code generation
+let IND='  ';
+function gen(l,n,im){const o=[];for(const b of l){const d=def(b);if(d.imp)im.add(d.imp);fill(d,b.v).split('\n').forEach(s=>o.push(IND.repeat(n)+s.replace(/^( {4})+/,m=>IND.repeat(m.length/4))));if(d.k)o.push(...gen(b.ch,n+1,im))}return o}
+function code(){const im=new Set(),o=gen(tree,0,im),h=[];if(o[0]&&o[0].startsWith('#!'))h.push(o.shift());[...im].forEach(m=>{if(!o.some(s=>s.trim()==='import '+m)){if(m==='requests')h.push('# pip install requests');h.push('import '+m)}});return h.concat(h.length&&o.length?['']:[],o).join('\n')}
+const RE=/(#.*)|("""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\\n])*"|f?'(?:\\.|[^'\\\n])*')|\b(if|elif|else|for|while|in|not|and|or|is|import|from|as|def|class|return|try|except|finally|with|pass|break|continue|raise|lambda|global|assert|del|yield|True|False|None)\b|\b(print|input|len|range|open|int|str|float|list|dict|set|sorted|round|enumerate)\b|\b(\d+\.?\d*)\b/g;
+function hl(s){let o='',i=0,m;RE.lastIndex=0;while((m=RE.exec(s))){o+=esc(s.slice(i,m.index))+'<span class="'+(m[1]?'cm':m[2]?'st':m[3]?'kw':m[4]?'bi':'nm')+'">'+esc(m[0])+'</span>';i=RE.lastIndex}return o+esc(s.slice(i))}
+// ---- error finder
+function sc(s){if(/"""|'''/.test(s))return null;let q='',st=[];for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='\\')i++;else if(c===q)q='';continue}if(c==='#')break;if(c==='"'||c==="'")q=c;else if('([{'.includes(c))st.push(c);else if(')]}'.includes(c)){const o=st.pop();if(!o||'([{'.indexOf(o)!==')]}'.indexOf(c))return'Unbalanced bracket '+c}}return q?'Unclosed quote ('+q+')':st.length?'Unclosed bracket '+st.pop():null}
+function chk(){const R=[];let n=0;if(!tree.length)return[{e:0,m:'Workspace is empty. Add at least one block.'}];
+const walk=(l,cx)=>l.forEach((b,i)=>{n++;const d=def(b),k=d.key,pt=i?def(l[i-1]).tpl:'',nx=l[i+1]?def(l[i+1]).key:'',at='#'+n+' '+d.label,e=m=>R.push({e:1,m:at+': '+m}),w=m=>R.push({e:0,m:at+': '+m});
+if((k==='break'||k==='cont')&&!cx.lp)e('used outside of any loop');
+if(k==='return'&&!cx.fn)e('return used outside of a function');
+if(k==='elif'&&!/^(if|elif) /.test(pt))e('elif must come right after an if or elif block');
+if(k==='else'&&!/^(if|elif|for|while|try:|except)/.test(pt))e('else must come right after if, elif, a loop or try');
+if(k==='except'&&!/^(try:|except)/.test(pt))e('except must come right after try');
+if(k==='finally'&&!/^(try:|except|else)/.test(pt))e('finally must come right after try or except');
+if(k==='try'&&nx!=='except'&&nx!=='finally')e('try needs an except or finally block after it');
+d.f.forEach((f,j)=>{const a=fld(f)[0];if(!a.endsWith('?')&&!String(b.v[j]).trim())w('field "'+a+'" is empty')});
+fill(d,b.v).split('\n').forEach(s=>{const m=sc(s);if(m)e(m+' → '+s.trim())});
+if(d.k){if(!b.ch.length)e('has no blocks inside. Python needs at least one, so drop a block in it or add a Pass block');walk(b.ch,{lp:!/^def /.test(d.tpl)&&(cx.lp||/^(for|while)/.test(d.tpl)),fn:cx.fn||/^def /.test(d.tpl)})}});
+walk(tree,{lp:0,fn:0});return R}
+// ---- render
+const GRIP='<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
+const PEN='<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+const EMPTY='<div class="hint"><svg width="84" height="84" viewBox="0 0 84 84"><rect x="8" y="8" width="52" height="20" rx="6" fill="#3B82F6"/><rect x="24" y="32" width="52" height="20" rx="6" fill="#D97706"/><rect x="8" y="56" width="52" height="20" rx="6" fill="#10B981"/></svg><h2>Build Python visually</h2><p>Tap a block below to add it. Drag the dots on a block to move it. Drop it on the bottom panel to delete.</p></div>';
+function render(){if(sel&&!find(tree,sel))sel=null;num={};let n=0;
+const draw=l=>l.map(b=>{n++;num[b.id]=n;const d=def(b),s=fill(d,b.v);return '<div class="blk'+(b.id===sel?' sel':'')+'" data-id="'+b.id+'" style="--c:'+(CATS[d.cat]||'#A78BFA')+'"><div class="bh"><b class="gp">'+GRIP+'</b><i>'+n+'</i><span>'+esc(s.split('\n')[0])+(s.includes('\n')?' …':'')+'</span><b class="ed">'+PEN+'</b></div>'+(d.k?'<div class="body">'+(b.ch.length?draw(b.ch):'<em>+ Drop blocks inside here</em>')+'</div>':'')+'</div>'}).join('');
+const st=ws.scrollTop;ws.innerHTML=tree.length?draw(tree):EMPTY;ws.scrollTop=st;
+$('#into').classList.toggle('on',!!sel);$('#into').textContent=sel?'↳ inside #'+num[sel]+'  ✕':'Adding to end'}
+function pal(){$('#tabs').innerHTML=[...Object.keys(CATS),'Custom'].map(c=>'<button class="tb'+(c===tab?' on':'')+'" data-t="'+c+'" style="--c:'+(CATS[c]||'#A78BFA')+'">'+c+'</button>').join('');
+$('#chips').innerHTML=tab==='Custom'?'<div class="chip" data-new="1" style="--c:#B39DDB">+ Custom</div>'+custom.map((c,i)=>'<div class="chip" data-c="'+i+'" style="--c:#B39DDB">'+esc(c.label)+'<b class="x">×</b></div>').join(''):L.filter(x=>x[0]===tab).map(x=>'<div class="chip" data-k="'+x[1]+'" style="--c:'+CATS[tab]+'">'+esc(x[2])+'</div>').join('')}
+const chipBlock=c=>c.dataset.c!=null?mk('custom',custom[+c.dataset.c]):mk(c.dataset.k);
+const CONT=['elif','else','except','finally'];
+function add(b){mut(()=>{const r=sel&&find(tree,sel),ok=r&&def(r.b).k;if(ok&&CONT.includes(def(b).key))r.l.splice(r.i+1,0,b);else(ok?r.b.ch:tree).push(b);if(def(b).k)sel=b.id});setTimeout(()=>{const e=ws.querySelector('[data-id="'+b.id+'"]');e&&e.scrollIntoView({block:'nearest'})},30)}
+// ---- dialogs
+function sheet(h,c){M.innerHTML='<div class="sh'+(c?' '+c:'')+'">'+h+'</div>';M.classList.remove('hide');const t0=Date.now();M.onclick=e=>{if(e.target===M&&Date.now()-t0>450)cls()};const o=M.querySelector('#ok');if(o)o.onclick=cls}
+function cls(){M.classList.remove('lite');M.classList.add('hide');M.innerHTML='';render()}
+const VL=['Result','Into','Var','Index','Item','As'],VN=['set','str','input','inputi','inc','list','dict','lambda','def','class'];
+function vars(id){const o=new Set();let stop=0;const w=l=>{for(const b of l){if(stop)return;if(b.id===id){stop=1;return}const d=def(b);d.f.forEach((f,j)=>{const a=fld(f)[0].replace('?','');if(VL.includes(a)||(a==='Name'&&VN.includes(d.key))){const v=String(b.v[j]||'').trim();if(/^[A-Za-z_]\w*(,\s*[A-Za-z_]\w*)*$/.test(v))v.split(/,\s*/).forEach(x=>o.add(x))}});w(b.ch)}};w(tree);return[...o].reverse()}
+function edit(id){const r=find(tree,id);if(!r)return;const b=r.b,d=def(b);sel=d.k?id:(r.p?r.p.id:null);let sn=0,cur=null;NM=names(id);const fk=FK[d.key],FL=fk?fnList():[];const VR=vars(id),SN=['input("Enter: ")','int(input("Enter number: "))','float(input("Enter number: "))'];
+sheet('<h3>'+esc(d.label)+'</h3>'+(fk?'<div class="mu">Your functions. Tap one to select:</div><div class="vc" id="fl">'+(FL.length?FL.map((f,k)=>'<button class="vb fn'+(String(b.v[fk[0]]).trim()===f.n?' on':'')+'" data-k="'+k+'">'+esc(f.n+'('+f.p+')')+'</button>').join(''):'<span class="mu">No functions yet. Add a def block first.</span>')+'</div>':'')+(d.f.length?d.f.map((f,j)=>'<label>'+esc(fld(f)[0].replace('?',''))+'<input data-j="'+j+'" value="'+esc(b.v[j])+'"></label>').join(''):'<p class="mu">This block has no editable parameters</p>')+(d.f.length?'<div class="vc" id="ac"></div><p class="mu">Tap a field, then tap a chip to insert it:</p><div class="vc">'+VR.map(v=>'<button class="vb" data-t="'+esc(d.key==='printf'?'{'+v+'}':v)+'">'+esc(v)+'</button>').join('')+SN.map(v=>'<button class="vb sn" data-t="'+esc(v)+'">'+esc(v)+'</button>').join('')+'</div>':'')+'<div class="row"><button id="du">Duplicate</button><button id="up">▲</button><button id="dn">▼</button><button id="de" class="bad">Delete</button></div><button id="ok" class="pri">Done</button>');
+M.querySelectorAll('input').forEach(i=>i.oninput=()=>{if(!sn){hist.push(JSON.stringify(tree));fut=[];sn=1}b.v[+i.dataset.j]=i.value;persist();sug(i)});
+const ins=M.querySelectorAll('input[data-j]');
+M.querySelectorAll('.fn').forEach(x=>x.onclick=()=>{const f=FL[+x.dataset.k],set=(j,v)=>{if(j>=0){ins[j].value=v;ins[j].dispatchEvent(new Event('input'))}};set(fk[0],f.n);if(fk[1]>=0)set(fk[1],f.a);M.querySelectorAll('.fn').forEach(y=>y.classList.toggle('on',y===x))});ins.forEach(i=>{i.onfocus=()=>{cur=i;sug(i)};i.onkeyup=()=>sug(i)});
+M.querySelectorAll('.vb:not(.fn)').forEach(x=>x.onclick=()=>{const i=cur||ins[0];if(!i)return;const s=i.selectionStart??i.value.length,e2=i.selectionEnd??s;i.setRangeText(x.dataset.t,s,e2,'end');i.dispatchEvent(new Event('input'));i.focus()});
+$('#du').onclick=()=>{mut(()=>r.l.splice(r.i+1,0,cl(b)));cls()};
+$('#up').onclick=()=>{mut(()=>{if(r.i>0)[r.l[r.i-1],r.l[r.i]]=[r.l[r.i],r.l[r.i-1]]});cls()};
+$('#dn').onclick=()=>{mut(()=>{if(r.i<r.l.length-1)[r.l[r.i+1],r.l[r.i]]=[r.l[r.i],r.l[r.i+1]]});cls()};
+$('#de').onclick=()=>{mut(()=>r.l.splice(r.i,1));cls()}}
+async function save(c,n){const f=new File([c],n,{type:'text/x-python'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;document.body.appendChild(a);a.click();a.remove();toast('Saved '+n)}
+function view(){if(!tree.length)return toast('Workspace is empty. Add at least one block.');const c=code();const ne=chk().filter(x=>x.e).length;if(ne)setTimeout(()=>toast(ne+' error(s) found. Tap Check to see them'),300);
+sheet('<h3>GENERATED PYTHON SCRIPT (editable)</h3><textarea id="ce" class="code" rows="14" spellcheck="false">'+esc(c)+'</textarea><div class="row"><button data-i="2">2 spaces</button><button data-i="4">4 spaces</button><button data-i="t">Tab</button></div><input id="fn" value="script.py"><div class="row"><button id="cp" class="pri">Copy</button><button id="tm">Termux cmd</button><button id="sv">Save .py</button></div><button id="ok">Close</button>');
+M.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{IND=x.dataset.i==='t'?'\t':' '.repeat(+x.dataset.i);try{localStorage.setItem('pybi',x.dataset.i)}catch(e){}$('#ce').value=code()});
+const n=()=>($('#fn').value.replace(/[^\w.\-]/g,'')||'script.py');
+$('#cp').onclick=()=>copy($('#ce').value,'Python script copied to clipboard!');
+$('#tm').onclick=()=>copy("cat > "+n()+" << 'PYEOF'\n"+$('#ce').value+"\nPYEOF\npython "+n(),'Termux command copied. Paste it in Termux!');
+$('#sv').onclick=()=>save($('#ce').value,n())}
+function checkDlg(){const R=chk();sheet('<h3>ERROR FINDER • '+(R.length?R.length+' ISSUE(S) FOUND':'ALL CLEAR')+'</h3>'+(R.length?R.map(x=>'<p class="is '+(x.e?'er':'wn')+'">'+(x.e?'✖ ':'⚠ ')+esc(x.m)+'</p>').join(''):'<p>No syntax or structure errors detected. Your Python script is ready!</p>')+'<button id="ok" class="pri">Close</button>')}
+function cdlg(){sheet('<h3>Create Custom Python Block</h3><label>Block name<input id="cn" placeholder="e.g. Custom API call"></label><label>Python code<textarea id="cc" rows="5" placeholder=\'requests.get("[1]")\'></textarea></label><p class="mu">Tip: put [1], [2] where you want editable inputs. Example: print("[1]")</p><label class="ck"><input type="checkbox" id="ck"> Container block (other blocks go inside)</label><button id="sv" class="pri">Save</button><button id="ok">Cancel</button>');
+$('#sv').onclick=()=>{const nm=$('#cn').value.trim(),cd=$('#cc').value;if(!nm||!cd.trim())return toast('Please enter both Block Name and Python code');
+const ns=[...cd.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]),n=Math.max(0,...ns);
+custom.push({cat:'Custom',key:'custom',label:nm,tpl:cd.replace(/\[(\d+)\]/g,'{{$1}}'),f:Array.from({length:n},(_,i)=>'Input '+(i+1)+'=') ,k:$('#ck').checked?1:0});
+persist();tab='Custom';pal();toast('Custom block saved!');cls()}}
+// ---- drag & drop (hold to drag on touch)
+const PAL=$('#pal');
+function clr(d){if(d.pe){d.pe.classList.remove('dt','b','a','i');d.pe=null}}
+function ed(){const d=D0;if(!d)return;clearInterval(d.iv);G.style.display='none';clr(d);PAL.classList.remove('del');D0=null}
+function sd(){const p=P;if(!p)return;clearTimeout(p.timer);if(p.chip&&p.chip.dataset.new){P=null;return}
+D0={chip:p.chip,id:p.id,x:p.x,y:p.y,t:null,sc:0,sub:new Set(),pe:null,del:0,raf:0};
+if(p.id){const f=find(tree,p.id);(function w(l){l.forEach(x=>{D0.sub.add(x.id);w(x.ch)})})(f.b.ch)}
+G.textContent=p.chip?p.chip.textContent.replace('×',''):p.el.querySelector('span').textContent;G.style.display='block';
+D0.iv=setInterval(()=>{if(D0&&D0.sc){ws.scrollTop+=D0.sc*10;upd()}},16);navigator.vibrate&&navigator.vibrate(15);upd()}
+function upd(){const d=D0;if(!d)return;G.style.transform='translate('+(d.x+12)+'px,'+(d.y-18)+'px)';
+clr(d);const wd=d.del;d.del=0;d.t=null;
+const r=ws.getBoundingClientRect();d.sc=d.y<r.top+50?-1:(d.y>r.bottom-50&&d.y<r.bottom+20)?1:0;
+const t=document.elementFromPoint(d.x,d.y);
+if(t){if(t.closest('#pal')){if(d.id){d.t={del:1};d.del=1}}
+else{const k=t.closest('.blk');
+if(!k){if(t.closest('#ws'))d.t={end:1}}
+else{const id=+k.dataset.id;
+if(!(d.id&&(id===d.id||d.sub.has(id)))){const h=t.closest('.bh');
+if(h&&h.parentNode===k){const q=h.getBoundingClientRect(),up=d.y<q.top+q.height/2,c=!!k.querySelector(':scope>.body');d.t=up?{b:id}:c?{i:id,s:1}:{a:id};k.classList.add('dt',up?'b':c?'i':'a')}
+else{d.t={i:id};k.classList.add('dt','i')}
+d.pe=k}}}}
+if(d.del!==wd)PAL.classList.toggle('del',!!d.del)}
+function dp(){const d=D0,t=d&&d.t;ed();if(!t)return;
+if(t.del){mut(()=>{const r=find(tree,d.id);r.l.splice(r.i,1)});toast('Block deleted');return}
+mut(()=>{let b;if(d.id){const r=find(tree,d.id);b=r.l.splice(r.i,1)[0]}else b=chipBlock(d.chip);
+if(t.b||t.a){const r=find(tree,t.b||t.a);r.l.splice(r.i+(t.a?1:0),0,b)}else if(t.i){const r=find(tree,t.i);t.s?r.b.ch.unshift(b):r.b.ch.push(b)}else tree.push(b);
+if(!d.id&&def(b).k)sel=b.id})}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip'),h=e.target.closest('.bh');if((!c&&!h)||e.button>0)return;
+P={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,chip:c,id:h?+h.parentNode.dataset.id:0,el:h&&h.parentNode,touch:e.pointerType!=='mouse',grip:!!e.target.closest('.gp'),tgt:e.target};if(P.touch&&c)P.timer=setTimeout(sd,350)});
+document.addEventListener('pointermove',e=>{if(D0){D0.x=e.clientX;D0.y=e.clientY;if(!D0.raf)D0.raf=requestAnimationFrame(()=>{if(D0){D0.raf=0;upd()}});return}if(!P)return;
+if(Math.hypot(e.clientX-P.x0,e.clientY-P.y0)>(P.grip?4:8)){if(P.touch&&!P.grip){clearTimeout(P.timer);P=null}else{P.x=e.clientX;P.y=e.clientY;sd()}}});
+document.addEventListener('pointerup',e=>{if(D0){const p=P,d=D0,tap=p&&Math.hypot(d.x-p.x0,d.y-p.y0)<10;if(tap){ed();P=null;if(d.id)edit(d.id);else if(p.tgt.closest('.x')){custom.splice(+d.chip.dataset.c,1);persist();pal()}else add(chipBlock(d.chip))}else{dp();P=null}return}if(!P)return;clearTimeout(P.timer);const p=P;P=null;
+if(p.chip){if(p.tgt.closest('.x')){custom.splice(+p.chip.dataset.c,1);persist();pal();return}if(p.chip.dataset.new)return cdlg();add(chipBlock(p.chip))}else edit(p.id)});
+document.addEventListener('pointercancel',()=>{if(P)clearTimeout(P.timer);P=null;ed()});
+$('#chips').addEventListener('touchmove',e=>{if(D0)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.chip,.bh'))e.preventDefault()});
+document.addEventListener('click',e=>{const x=e.target.closest('.ed');if(x){const k=x.closest('.blk');if(k)edit(+k.dataset.id)}});
+// ---- zoom (pinch, buttons, ctrl+wheel)
+let Z=1,zt=0,pz=null;const PT=new Map(),rdT=()=>ws.getBoundingClientRect().top;
+function setZ(nz,cy,init){nz=Math.min(1.6,Math.max(.35,Math.round(nz*100)/100));const o=Z;Z=nz;ws.style.setProperty('--z',Z);
+if(!init){const c=cy==null?ws.clientHeight/2:cy;ws.scrollTop=(ws.scrollTop+c)*(Z/o)-c;clearTimeout(zt);zt=setTimeout(()=>{try{localStorage.setItem('pybz',Z)}catch(e){}},300)}}
+ws.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;PT.set(e.pointerId,[e.clientX,e.clientY]);
+if(PT.size===2){if(P){clearTimeout(P.timer);P=null}ed();const[a,b]=[...PT.values()];pz={d0:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z0:Z}}},true);
+ws.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);
+if(pz&&PT.size===2){const[a,b]=[...PT.values()];setZ(pz.z0*Math.hypot(a[0]-b[0],a[1]-b[1])/pz.d0,(a[1]+b[1])/2-rdT())}});
+const pe=e=>{PT.delete(e.pointerId);if(PT.size<2)pz=null};ws.addEventListener('pointerup',pe);ws.addEventListener('pointercancel',pe);
+function fitZ(){if(ws.scrollHeight<=ws.clientHeight+1){setZ(1);return}const need=(ws.scrollHeight-24)/Z;setZ(Math.min(1,(ws.clientHeight-24)/need),0);ws.scrollTop=0}
+function viewDlg(){const hd=()=>PAL.classList.contains('hide');
+sheet('<h3>View</h3><label>Zoom <b id="zv">'+Math.round(Z*100)+'%</b><input type="range" id="zs" min="35" max="160" step="5" value="'+Math.round(Z*100)+'"></label><div class="row"><button id="zf">Fit all</button><button id="z1">100%</button><button id="zp">'+(hd()?'Show panel':'Hide panel')+'</button></div><button id="ok" class="pri">Done</button>');
+M.classList.add('lite');const sy=()=>{$('#zs').value=Math.round(Z*100);$('#zv').textContent=Math.round(Z*100)+'%'};
+$('#zs').oninput=e=>{setZ(e.target.value/100);sy()};$('#z1').onclick=()=>{setZ(1);sy()};$('#zf').onclick=()=>{fitZ();sy()};
+$('#zp').onclick=()=>{PAL.classList.toggle('hide');$('#zp').textContent=hd()?'Show panel':'Hide panel'}}
+// ---- function picker for call blocks
+const FK={call:[0,1],callr:[1,2],thread:[0,-1]};
+function fnList(){const o=[],w=l=>l.forEach(b=>{if(def(b).key==='def'){const n=String(b.v[0]||'').trim();if(n){const p=String(b.v[1]||'').trim();o.push({n,p,a:p.split(',').map(s=>s.trim().replace(/[:=].*$/,'').replace(/^\*+/,'').trim()).filter(Boolean).join(', ')})}}w(b.ch)});w(tree);return o}
+// ---- names: autocomplete from names already used
+const KWS=new Set('if elif else for while in not and or is import from as def class return try except finally with pass break continue raise lambda global assert del yield True False None print input len range open int str float list dict set sorted round enumerate'.split(' '));let NM=[];
+function names(id){const al=new Set(vars(id)),ot=new Set();const w=l=>l.forEach(b=>{if(b.id!==id){const d=def(b);d.f.forEach((f,j)=>{const a=fld(f)[0].replace('?',''),v=String(b.v[j]||'');
+if(VL.includes(a)||(a==='Name'&&VN.includes(d.key)))v.split(/,\s*/).forEach(x=>{x=x.trim();if(/^[A-Za-z_]\w*$/.test(x))ot.add(x)});
+else(v.replace(/"[^"]*"|'[^']*'/g,'').match(/[A-Za-z_]\w*/g)||[]).forEach(x=>{if(x.length>1&&!KWS.has(x))ot.add(x)})})}w(b.ch)});w(tree);ot.forEach(x=>al.add(x));return[...al]}
+function sug(i){const box=$('#ac');if(!box)return;const v=i.value,pos=i.selectionStart??v.length,m=/[A-Za-z_]\w*$/.exec(v.slice(0,pos));if(!m){box.innerHTML='';return}
+const tk=m[0].toLowerCase(),ls=NM.filter(n=>n.toLowerCase()!==tk&&n.toLowerCase().includes(tk)).sort((a,b)=>b.toLowerCase().startsWith(tk)-a.toLowerCase().startsWith(tk)).slice(0,6);
+box.innerHTML=ls.map(n=>'<button class="vb ac" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('');box.onmousedown=e=>e.preventDefault();
+box.querySelectorAll('button').forEach(x=>x.onclick=()=>{i.setRangeText(x.dataset.n,pos-m[0].length,pos,'end');i.dispatchEvent(new Event('input'));i.focus()})}
+// ---- search: blocks you can add + matches inside your script
+const TAGC={Function:'#8B5CF6',Class:'#8B5CF6',Loop:'#EF4444',If:'#D97706',Try:'#D97706',With:'#D97706',Block:'#64748B',Line:'#3B82F6'};
+function tagOf(d){const t=d.tpl;return d.k?(/^def /.test(t)?'Function':/^class /.test(t)?'Class':/^(for|while)/.test(t)?'Loop':/^(if|elif|else)/.test(t)?'If':/^(try|except|finally)/.test(t)?'Try':/^with/.test(t)?'With':'Block'):'Line'}
+function hlm(s,tk){if(!tk.length)return esc(s);const re=new RegExp('('+tk.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','ig');return s.split(re).map((x,i)=>i%2?'<mark>'+esc(x)+'</mark>':esc(x)).join('')}
+function runS(raw){const tk=raw.toLowerCase().split(/\s+/).filter(Boolean),R=$('#sr');if(!tk.length){R.innerHTML='<p class="mu">Type to search. Blocks you can add and matches inside your script appear as you type, for example: loop, function, print, input.</p>';return}
+const has=s=>tk.every(t=>s.includes(t));
+const pb=[...L.map(x=>D[x[1]]),...custom].filter(d=>has((d.label+' '+d.tpl.replace(/\{\{\d+\}\}/g,' ')+' '+d.cat+' '+tagOf(d)).toLowerCase())).slice(0,40);
+let o='<h4>Blocks you can add ('+pb.length+')</h4>';
+o+=pb.length?pb.map(d=>{const ci=d.key==='custom'?custom.indexOf(d):-1;return'<button class="rs" '+(ci>=0?'data-c="'+ci+'"':'data-k="'+d.key+'"')+'><span class="tg" style="background:'+(CATS[d.cat]||'#A78BFA')+'">'+esc(d.cat)+(d.k?' · '+tagOf(d):'')+'</span><span class="rt"><b>'+hlm(d.label,tk)+'</b><code>'+hlm(fill(d,d.f.map(f=>fld(f)[1])).split('\n')[0],tk)+'</code></span></button>'}).join(''):'<p class="mu">No block matches.</p>';
+const ms=[];let n=0;const walk=(l,path)=>l.forEach(b=>{n++;const d=def(b),s=fill(d,b.v),first=s.split('\n')[0];if(has((s+' '+d.label+' '+d.cat+' '+tagOf(d)).toLowerCase()))ms.push({b,d,n,first,path});if(d.k)walk(b.ch,[...path,{t:tagOf(d),f:first}])});walk(tree,[]);
+o+='<h4>In your script ('+ms.length+')</h4>';if(!ms.length)o+='<p class="mu">'+(tree.length?'Nothing in your script matches.':'Your script is empty.')+'</p>';
+let last=null;for(const m of ms.slice(0,80)){const key=m.path.map(p=>p.f).join('›');if(key!==last){last=key;o+='<div class="gh2">'+(m.path.length?'▸ inside '+m.path.map(p=>esc(p.t+': '+p.f)).join(' › '):'▸ top level')+'</div>'}
+o+='<button class="rs" data-id="'+m.b.id+'"><span class="tg" style="background:'+(CATS[m.d.cat]||'#A78BFA')+'">#'+m.n+' '+(m.d.k?tagOf(m.d):m.d.cat)+'</span><span class="rt"><code>'+hlm(m.first,tk)+'</code></span></button>'}
+R.innerHTML=o}
+function searchDlg(){sheet('<div class="sb"><input id="sq" type="search" placeholder="Search blocks or your script" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div id="sr"></div><button id="ok">Close</button>','tall');
+const q=$('#sq');q.oninput=()=>runS(q.value);runS('');
+$('#sr').onclick=e=>{const r=e.target.closest('.rs');if(!r)return;
+if(r.dataset.id){const id=+r.dataset.id;cls();setTimeout(()=>{const el=ws.querySelector('[data-id="'+id+'"]');if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}},60)}
+else{const b=r.dataset.c!=null?mk('custom',custom[+r.dataset.c]):mk(r.dataset.k);cls();add(b);toast('Added: '+def(b).label)}};setTimeout(()=>q.focus(),60)}
+// ---- toolbar
+$('#tabs').onclick=e=>{const b=e.target.closest('.tb');if(b){tab=b.dataset.t;pal()}};
+$('#into').onclick=()=>{sel=null;render()};
+$('#u').onclick=()=>{if(!hist.length)return toast('Nothing to undo');fut.push(JSON.stringify(tree));tree=JSON.parse(hist.pop());persist();render()};
+$('#r').onclick=()=>{if(!fut.length)return toast('Nothing to redo');hist.push(JSON.stringify(tree));tree=JSON.parse(fut.pop());persist();render()};
+$('#v').onclick=view;$('#k').onclick=checkDlg;$('#vw').onclick=viewDlg;$('#sb').onclick=searchDlg;
+$('#cl').onclick=()=>{if(!tree.length)return;mut(()=>{tree=[];sel=null});toast('Workspace cleared. Tap undo to restore.')};
+$('#th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';try{localStorage.setItem('pybt',r.dataset.theme)}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('pyb')||'{}');tree=s.tree||[];custom=s.custom||[];const t=localStorage.getItem('pybt');document.documentElement.dataset.theme=t||'dark';const ii=localStorage.getItem('pybi');if(ii)IND=ii==='t'?'\t':' '.repeat(+ii)}catch(e){}
+uid=mx(tree)+1;pal();render();try{setZ(parseFloat(localStorage.getItem('pybz'))||1,0,1)}catch(e){setZ(1,0,1)}
+})();
+</script></body></html>
